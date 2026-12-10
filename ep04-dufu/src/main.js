@@ -1,6 +1,6 @@
 import { makeComp, layerSet } from './comp.js';
 import { SHOTS, subPos } from './film.js';
-import { subtitle } from './kit.js';
+import { subtitle, wrap } from './kit.js';
 import { clamp, ss } from '/core/lib.js';
 
 const q = new URLSearchParams(location.search);
@@ -40,7 +40,9 @@ window.render = t => { t += S0;
     if (t < sb.t0 || t > sb.t1) continue;
     const k = Math.min(clamp((t - sb.t0) / .3), clamp((sb.t1 - t) / .35));
     const si = SH.findIndex(x => x.id === sb.shot), pos = subPos(sb.shot, t - SH[si].t0, CTX[si]);
-    subtitle(target, sb.text, pos[0], pos[1], k, { size: 40, quote: sb.quote });
+    // 放在画面下方的字幕：最后一行的基线不低于 985（留在标题安全区里）；换成两行时整体上移一行
+    const y = pos[1] > 900 ? Math.min(pos[1], 985) - (wrap(sb.text, 17).length - 1) * 57 : pos[1];
+    subtitle(target, sb.text, pos[0], y, k, { size: 40, quote: sb.quote });
   }
   comp(A, B, o);
 };

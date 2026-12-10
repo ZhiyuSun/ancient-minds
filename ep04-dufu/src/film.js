@@ -471,7 +471,7 @@ function rice(A, t, C) {
 function key(A, t, C) {
   const u = eio(ramp(t, C.V('L67'), C.d)), cam = { x: 960, y: lerp(540, 600, u), z: lerp(1, 1.22, u) };
   const lay = cached('armory', 1920, 1080, L => {
-    mass(L.wet, [[-20, -20], [1940, -20], [1940, 1100], [-20, 1100]], .66, 0, 1);
+    mass(L.wet, [[-20, -20], [1940, -20], [1940, 1100], [-20, 1100]], .36, 0, 1, [0, 0, 0, 1080, .8, 1.25]);
     for (let r = 0; r < 2; r++) for (let i = 0; i < 26; i++) {
       const x = (i < 13 ? 120 + i * 46 : 1180 + (i - 13) * 46), y0 = 300 + r * 330;
       draw(L, mk([[x, y0], [x + 2, y0 + 280]], { w: 4, tone: .95, dry: .3, prof: 'even', seed: 960 + r * 40 + i }));
@@ -488,7 +488,7 @@ function key(A, t, C) {
   if (op > .5) { draw(A.ink, mk([[1004, 820], [1030, 838]], { w: 4, tone: .9, dry: .3, prof: 'even', seed: 1101 })); A.cd.save(); A.cd.strokeStyle = '#000'; A.cd.lineWidth = 3; A.cd.globalAlpha = .9; A.cd.beginPath(); A.cd.arc(998, 815, 9, 0, 7); A.cd.stroke(); A.cd.restore(); }
   const q = C.V('L65');
   columns(A, ['不作河西尉', '凄凉为折腰'], 1800, 140, ramp(t, q, q + 3), { size: 60, fade: 1 - ramp(t, C.V('L66'), C.V('L66') + 1) });
-  return { bleed: 5, rim: 1, paper: paperOf(cam), warm: .45, vig: .35 };
+  return { bleed: 5, rim: 1, paper: paperOf(cam), warm: .45, vig: .25 };
 }
 
 // ---------------------------------------------------------------- 18 风雪夜路：霜严衣带断
@@ -709,14 +709,29 @@ function msg(A, t, C) {
   return { bleed: 5, rim: 1, warm: .55 };
 }
 
+// ---------------------------------------------------------------- 章节题字（"一扇又一扇门"）
+// 镜头开头在右上角竖写两列：章节名 + 小标题；第一句旁白开始 1.4 秒后淡出。timeline.py 给这些镜头的开头留了 2.6 秒。
+const CHAP = {
+  exam: ['第一扇门', '野无遗贤', 'L12'], rich: ['第二扇门', '富儿门', 'L33'], hall: ['第三扇门', '集贤院', 'L36', 1640],
+  key: ['第四扇门', '一把钥匙', 'L63', 1010], gate: ['第五扇门', '柴门', 'L75'], write: ['门外', '默思失业徒', 'L80'],
+  now: ['今晚', '可以做的三件事', 'L100'],
+};
+function chapter(A, t, C, [h, sub, first, x = 1790]) {
+  const e = C.V(first) + 1.4, fade = 1 - ramp(t, e - .9, e);
+  if (fade <= 0) return;
+  columns(A, [h], x, 150, ramp(t, .25, 1.3), { size: 72, fade });
+  columns(A, [sub], x - 100, 190, ramp(t, .9, 2.0), { size: 44, am: .7, fade });
+}
 export const SHOTS = { mount, door, title, scroll, exam, wing, attrib, lamp, rich, hall, empty, study, poems, market, sick, rice, key, snow: snowShot, lishan, gate, grief, write, many, lane, war, now, two, keep, msg, ret };
 
 // 字幕位置（屏幕像素，左边缘 + 第一行基线）
 export const SUBPOS = {
-  mount: [110, 170], scroll: [120, 1000], exam: [110, 1010], wing: [120, 1000], attrib: [110, 1010], lamp: [110, 160],
-  rich: [110, 160], hall: [110, 1015], empty: [110, 1015], study: [110, 160], poems: [110, 160], market: [110, 160],
+  mount: [110, 170], scroll: [120, 1000], exam: [110, 160], wing: [120, 1000], attrib: [1010, 1010], lamp: [110, 160],
+  rich: [110, 160], hall: [250, 170], empty: [250, 170], study: [110, 160], poems: [110, 160], market: [110, 160],
   sick: [110, 160], rice: [110, 160], key: [110, 160], snow: [110, 160], lishan: [760, 1020], gate: [110, 160],
-  grief: [110, 1000], write: [110, 160], many: [110, 1010], lane: [110, 1010], war: [110, 160],
+  grief: [110, 1000], write: [110, 160], many: [110, 160], lane: [110, 1010], war: [110, 160],
   now: [110, 160], two: [110, 1040], keep: [110, 160], msg: [110, 160], ret: [110, 160],
 };
+for (const id in CHAP) { const f = SHOTS[id]; SHOTS[id] = (A, t, C) => { const r = f(A, t, C); chapter(A, t, C, CHAP[id]); return r; }; }
+
 export function subPos(shot, lt, C) { return SUBPOS[shot] || [120, 150]; }
