@@ -1,0 +1,32 @@
+杜甫在长安：被拒绝了十年，怎么不让拒绝定义自己 — episode 4 of the user's Bilibili series. A Chinese ink wash film made entirely in code.
+No photographs, no AI-generated images.
+  The brush engine, rice-paper compositor, landscape and figure rig (src/ink.js, comp.js, land.js, figure.js, kit.js)
+  are adapted from the Chinese Ink Wash style of the Lemo-Opuscar library (github.com/lemomo-ai/lemo-opuscar), MIT License,
+  Copyright (c) 2026 SecondFirst Pty Ltd, trading as LemoLab — licence text in LICENSE-engine-MIT.txt.
+Story, script, shots, props, inscriptions and score are original to this film.
+
+Fonts (SIL Open Font License 1.1, licence texts in fonts/):
+- Ma Shan Zheng — fonts/OFL-MaShanZheng.txt (inscriptions and seals)
+- LXGW WenKai (霞鹜文楷) — fonts/OFL-LXGWWenKai.txt (subtitles)
+
+Voice: MiniMax speech-02-hd (api.minimaxi.com), system voice "Chinese (Mandarin)_Reliable_Executive" (沉稳中年).
+  Use of the generated narration is governed by MiniMax's terms of service for the account that generated it.
+Speech check: faster-whisper small (MIT).
+
+Music (original score, music/score.py):
+- Guqin: physical-model plucked string, Lemo-Opuscar core/audio/pluck.py (synthesis, no samples)
+- Xiao (flute samples, low-passed, with breath), frame drum, bass drum, timpani, small gong:
+  Samples (CC0): VS Chamber Orchestra: Community Edition (Versilian Studios), Versilian Community Sample Library (Versilian Studios)
+Sound effects and ambience: synthesised in mix.py (Lemo-Opuscar core/audio/sfx.py helpers).
+
+Quoted texts (public domain): 杜甫《望岳》《奉赠韦左丞丈二十二韵》《进三大礼赋表》《秋述》《莫相疑行》《醉时歌》
+  《官定后戏赠》《自京赴奉先县咏怀五百字》《兵车行》《丽人行》；《资治通鉴》天宝六载（"野无遗贤"）.
+Research referred to in the narration:
+  Peterson, C. & Seligman, M. E. P. (1984). Causal explanations as a risk factor for depression: Theory and evidence.
+    Psychological Review, 91(3), 347–374. (attributional style)
+  Crocker, J. & Wolfe, C. T. (2001). Contingencies of self-worth. Psychological Review, 108(3), 593–623.
+  Crocker, J., Sommers, S. R. & Luhtanen, R. K. (2002). Hopes dashed and dreams fulfilled: Contingencies of self-worth
+    and graduate school admissions. Personality and Social Psychology Bulletin, 28(9), 1275–1286.
+  Neff, K. D. (2003). Self-compassion: An alternative conceptualization of a healthy attitude toward oneself. Self and Identity, 2(2), 85–101.
+  Breines, J. G. & Chen, S. (2012). Self-compassion increases self-improvement motivation.
+    Personality and Social Psychology Bulletin, 38(9), 1133–1143.
